@@ -1,0 +1,139 @@
+.footer {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+}
+
+.footer__inner {
+  padding-top: clamp(4rem, 8vw, 7rem);
+}
+
+.footer__grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1.2fr;
+  gap: clamp(2rem, 4vw, 4rem);
+}
+
+.footer__brand p {
+  max-width: 38ch;
+  margin-block: 1.4rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.footer__crest {
+  width: 54px;
+  height: auto;
+}
+
+.footer__social {
+  display: flex;
+  gap: 0.7rem;
+}
+.footer__social a {
+  display: grid;
+  place-items: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  transition: background-color 0.35s, border-color 0.35s, transform 0.5s var(--ease-out);
+}
+.footer__social a:hover {
+  background: var(--red);
+  border-color: var(--red);
+  transform: translateY(-3px);
+}
+.footer__social svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.footer__title {
+  color: var(--red-hot);
+  margin-bottom: 1.2rem;
+  font-size: 0.68rem;
+}
+
+.footer__list {
+  display: grid;
+  gap: 0.7rem;
+  color: var(--ink-2);
+  font-size: 0.95rem;
+}
+.footer__list a:hover {
+  color: var(--ink);
+}
+.footer__phone {
+  font-family: var(--f-mono);
+}
+
+.footer__big {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(3rem, 7vw, 6rem);
+  font-size: clamp(4.4rem, 18.2vw, 22rem);
+  line-height: 0.8;
+  white-space: nowrap;
+  color: var(--ink);
+  user-select: none;
+}
+.footer__big-mask {
+  display: inline-block;
+  overflow: hidden;
+}
+.footer__big-char {
+  display: inline-block;
+  transition: color 0.4s;
+}
+.footer__big-mask:hover .footer__big-char {
+  color: var(--red-hot);
+}
+
+.footer__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.6rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.64rem;
+}
+
+.footer__top {
+  display: grid;
+  place-items: center;
+  width: 3.2rem;
+  height: 3.2rem;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  transition: background-color 0.35s, border-color 0.35s;
+}
+.footer__top:hover {
+  background: var(--red);
+  border-color: var(--red);
+}
+.footer__top span {
+  display: grid;
+}
+.footer__top svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+@media (max-width: 900px) {
+  .footer__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .footer__brand {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 520px) {
+  .footer__grid {
+    grid-template-columns: 1fr;
+  }
+}

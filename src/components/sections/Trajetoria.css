@@ -1,0 +1,200 @@
+.traj {
+  position: relative;
+  background: var(--bg-2);
+  border-top: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.traj__pin {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.traj__track {
+  display: flex;
+  align-items: center;
+  gap: clamp(3rem, 6vw, 8rem);
+  padding-inline: var(--pad) 12vw;
+  width: max-content;
+  height: 100%;
+  will-change: transform;
+}
+
+.traj__intro {
+  width: min(40rem, 80vw);
+  display: grid;
+  gap: 1.8rem;
+  flex-shrink: 0;
+}
+.traj__title {
+  font-size: var(--fs-l);
+}
+.traj__hint {
+  display: inline-flex;
+  gap: 0.6rem;
+  color: var(--muted);
+}
+.traj__hint i {
+  font-style: normal;
+  color: var(--red-hot);
+  animation: traj-hint 1.6s var(--ease-inout) infinite;
+}
+@keyframes traj-hint {
+  50% {
+    transform: translateX(6px);
+  }
+}
+
+.traj__card {
+  position: relative;
+  flex-shrink: 0;
+  width: clamp(36rem, 62vw, 64rem);
+  height: min(72vh, 44rem);
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: clamp(1.6rem, 3vw, 3rem);
+  align-items: end;
+}
+
+.traj__year {
+  position: absolute;
+  top: -4%;
+  right: -2%;
+  z-index: 0;
+  font-size: clamp(9rem, 22vw, 22rem);
+  line-height: 0.8;
+  -webkit-text-stroke-color: rgba(245, 245, 245, 0.16);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.traj__media {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  width: 100%;
+  border-radius: var(--radius);
+  cursor: zoom-in;
+}
+.traj__media img {
+  position: absolute;
+  inset: 0;
+  object-position: var(--focus, center);
+  filter: grayscale(0.85) contrast(1.05);
+  transition: filter 1s var(--ease-out);
+}
+.traj__media:hover img {
+  filter: grayscale(0);
+}
+
+.traj__mark {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--bg);
+  font-size: clamp(6rem, 13vw, 13rem);
+  overflow: hidden;
+}
+.traj__mark::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 18%;
+  background: repeating-linear-gradient(90deg, var(--bg) 0 12px, transparent 12px 24px);
+  opacity: 0.12;
+}
+
+.traj__body {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 1rem;
+  padding-bottom: 0.6rem;
+}
+.traj__idx {
+  color: var(--red-hot);
+}
+.traj__h {
+  font-size: var(--fs-m);
+  line-height: 0.92;
+}
+.traj__body p {
+  color: var(--ink-2);
+  max-width: 44ch;
+}
+
+.traj__progress {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  bottom: clamp(1.6rem, 4vh, 2.6rem);
+  height: 1px;
+  background: var(--line);
+}
+.traj__progress-bar {
+  height: 100%;
+  background: var(--red-hot);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+/* ----- Mobile / tablet: sequência vertical ----- */
+@media (max-width: 899px) {
+  .traj__pin {
+    height: auto;
+    display: block;
+    padding-block: clamp(5rem, 14vw, 8rem);
+  }
+  .traj__track {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    height: auto;
+    padding-inline: var(--pad);
+    gap: 5rem;
+  }
+  .traj__intro {
+    width: 100%;
+  }
+  .traj__hint,
+  .traj__progress {
+    display: none;
+  }
+  .traj__card {
+    width: 100%;
+    height: auto;
+    grid-template-columns: 1fr;
+  }
+  .traj__media,
+  .traj__mark {
+    aspect-ratio: 4 / 3;
+    height: auto;
+  }
+  .traj__year {
+    position: relative;
+    top: 0;
+    right: 0;
+    font-size: clamp(6rem, 30vw, 11rem);
+    margin-bottom: -0.35em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) and (min-width: 900px) {
+  .traj__pin {
+    height: auto;
+    overflow-x: auto;
+    padding-block: 6rem;
+  }
+  .traj__progress,
+  .traj__hint {
+    display: none;
+  }
+}

@@ -1,0 +1,74 @@
+.fwa {
+  position: fixed;
+  right: clamp(1rem, 2.4vw, 2rem);
+  bottom: calc(clamp(1rem, 2.4vw, 2rem) + env(safe-area-inset-bottom));
+  z-index: 6500;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  height: 3.6rem;
+  padding: 0 1.05rem;
+  border-radius: 999px;
+  background: var(--wa);
+  color: #06200f;
+  box-shadow: 0 14px 40px -10px rgba(37, 211, 102, 0.55);
+  transform: translateY(160%) scale(0.6);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 0.8s var(--ease-out),
+    opacity 0.5s,
+    gap 0.5s var(--ease-out);
+}
+.fwa.is-visible {
+  transform: none;
+  opacity: 1;
+  pointer-events: auto;
+}
+.menu-open .fwa {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.fwa__icon {
+  width: 1.55rem;
+  height: 1.55rem;
+  flex-shrink: 0;
+}
+
+.fwa__label {
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font-weight: 700;
+  font-size: 0.68rem;
+  transition: max-width 0.6s var(--ease-out);
+}
+@media (hover: hover) {
+  .fwa:hover {
+    gap: 0.6rem;
+  }
+  .fwa:hover .fwa__label {
+    max-width: 10rem;
+  }
+}
+
+.fwa__ping {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 2px solid var(--wa);
+  animation: fwa-ping 2.4s var(--ease-out) infinite;
+  pointer-events: none;
+}
+@keyframes fwa-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  80%,
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}

@@ -1,0 +1,118 @@
+.sem {
+  background: var(--bg-2);
+  border-top: 1px solid var(--line);
+}
+
+.sem__head {
+  display: grid;
+  gap: 1.6rem;
+  margin-bottom: clamp(3rem, 7vw, 6rem);
+}
+.sem__title {
+  font-size: var(--fs-l);
+  max-width: 16ch;
+}
+
+.sem__stack {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3rem);
+  padding-bottom: 4vh;
+}
+
+.sem__card {
+  position: relative;
+  z-index: 1;
+}
+
+.sem__card-inner {
+  display: grid;
+  grid-template-columns: 5fr 6fr;
+  gap: clamp(1.6rem, 4vw, 4.5rem);
+  align-items: stretch;
+  min-height: min(76vh, 46rem);
+  padding: clamp(1rem, 1.6vw, 1.5rem);
+  border-radius: calc(var(--radius) + 8px);
+  background: var(--bg-3);
+  border: 1px solid var(--line);
+  transform-origin: center top;
+  will-change: transform, filter;
+}
+
+.sem__photo {
+  position: relative;
+  border-radius: var(--radius);
+  cursor: zoom-in;
+}
+.sem__photo img {
+  position: absolute;
+  inset: 0;
+  object-position: center 25%;
+  filter: grayscale(0.9);
+  transition: filter 1s var(--ease-out);
+}
+.sem__card:hover .sem__photo img {
+  filter: grayscale(0);
+}
+.sem__tag {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  padding: 0.5rem 0.8rem;
+  border-radius: 999px;
+  background: var(--red);
+  color: #fff;
+  font-size: 0.6rem;
+  font-weight: 700;
+}
+
+.sem__info {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 1.2rem;
+  padding: clamp(0.5rem, 2vw, 2rem) clamp(0.5rem, 2vw, 2rem) clamp(0.5rem, 2vw, 1.5rem) 0;
+}
+.sem__count {
+  margin-bottom: auto;
+  color: var(--muted);
+}
+.sem__spec {
+  color: var(--red-hot);
+}
+.sem__name {
+  font-size: clamp(2.8rem, 6vw, 6.4rem);
+  line-height: 0.88;
+  transition: color 0.4s;
+}
+.sem__card:hover .sem__name {
+  color: var(--red-hot);
+}
+.sem__info p {
+  color: var(--ink-2);
+  max-width: 48ch;
+}
+.sem__foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.6rem;
+}
+
+@media (max-width: 899px) {
+  .sem__card-inner {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+  .sem__photo {
+    aspect-ratio: 4 / 3.4;
+  }
+  .sem__info {
+    padding: 0.4rem 0.4rem 0.6rem;
+  }
+  .sem__count {
+    margin-bottom: 0;
+  }
+}

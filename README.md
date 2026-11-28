@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Team Campos Muay Thai — site
 
-## Getting Started
+Site institucional da Team Campos Muay Thai (Passa Quatro/MG).
 
-First, run the development server:
+**Stack:** React 19 · Vite · TypeScript · GSAP (ScrollTrigger, SplitText) · Lenis · CSS puro.
+
+## Comandos
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install          # instala as dependências
+npm run dev          # servidor de desenvolvimento em http://localhost:3000
+npm run build        # checagem de tipos + build de produção em /dist
+npm run preview      # serve o build de produção localmente
+npm run optimize:images  # regenera as imagens WebP em /public/img
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Onde editar
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| O quê | Arquivo |
+| --- | --- |
+| Textos, contatos, horários, equipamentos | `src/data/content.ts` |
+| Mensagens automáticas do WhatsApp | `src/lib/whatsapp.ts` |
+| Cores, tipografia, botões | `src/styles/global.css` |
+| Seções | `src/components/sections/*` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Equipamentos
 
-## Learn More
+A seção lista os equipamentos (nome, descrição e tamanhos) sem fotos nem preços: cada item
+tem um botão que abre o WhatsApp para consultar disponibilidade e valor. Para incluir,
+remover ou editar itens, altere `EQUIPAMENTOS` em `src/data/content.ts`.
 
-To learn more about Next.js, take a look at the following resources:
+### Novas fotos do site
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Adicione o original em `public/`, inclua uma linha em `scripts/optimize-images.mjs` e rode
+`npm run optimize:images`. Depois registre a foto em `PHOTOS` (`src/data/content.ts`).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Compras e contato
 
-## Deploy on Vercel
+Não há loja, carrinho, pagamento nem painel administrativo. Todos os botões de consulta,
+agendamento e contato abrem o WhatsApp **(35) 9996-8446** com uma mensagem pronta
+identificando o equipamento, aula ou assunto.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deploy
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+O build (`/dist`) é um site estático e pode ser publicado em qualquer hospedagem estática
+(Vercel, Netlify, Cloudflare Pages, etc.).

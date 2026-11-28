@@ -1,0 +1,85 @@
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 8000;
+  display: grid;
+  place-items: center;
+  padding: clamp(1rem, 5vw, 5rem);
+  background: rgba(6, 6, 6, 0.96);
+}
+
+.lightbox__backdrop {
+  position: absolute;
+  inset: 0;
+  cursor: zoom-out;
+}
+
+.lightbox__fig {
+  position: relative;
+  margin: 0;
+  display: grid;
+  gap: 1rem;
+  max-width: min(1200px, 100%);
+  pointer-events: none;
+}
+
+.lightbox__img {
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+.lightbox__img img {
+  max-height: 78svh;
+  width: auto;
+  margin-inline: auto;
+  object-fit: contain;
+}
+
+.lightbox__cap {
+  display: flex;
+  gap: 1.2rem;
+  align-items: baseline;
+  color: var(--ink-2);
+  font-size: 0.9rem;
+}
+.lightbox__cap .mono {
+  color: var(--red-hot);
+}
+
+.lightbox__close,
+.lightbox__nav button {
+  display: grid;
+  place-items: center;
+  width: 3.4rem;
+  height: 3.4rem;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: rgba(20, 20, 20, 0.8);
+  transition: background-color 0.3s, border-color 0.3s, transform 0.4s var(--ease-out);
+}
+.lightbox__close:hover,
+.lightbox__nav button:hover {
+  background: var(--red);
+  border-color: var(--red);
+}
+.lightbox__close svg,
+.lightbox__nav svg {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+
+.lightbox__close {
+  position: absolute;
+  top: clamp(1rem, 3vw, 2rem);
+  right: clamp(1rem, 3vw, 2rem);
+}
+.lightbox__close:hover {
+  transform: rotate(90deg);
+}
+
+.lightbox__nav {
+  position: absolute;
+  bottom: clamp(1rem, 3vw, 2rem);
+  right: clamp(1rem, 3vw, 2rem);
+  display: flex;
+  gap: 0.6rem;
+}

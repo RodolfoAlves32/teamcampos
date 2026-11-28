@@ -1,0 +1,414 @@
+/* =====================================================================
+   TEAM CAMPOS — Design system
+   Paleta do brasão: vermelho, azul royal, branco sobre preto profundo.
+   ===================================================================== */
+
+:root {
+  --bg: #0a0a0a;
+  --bg-2: #101010;
+  --bg-3: #161616;
+  --ink: #f5f5f5;
+  --ink-2: rgba(245, 245, 245, 0.72);
+  --muted: rgba(245, 245, 245, 0.5);
+  --faint: rgba(245, 245, 245, 0.12);
+  --line: rgba(245, 245, 245, 0.1);
+  --red: #cc0000;
+  --red-hot: #e3141b;
+  --blue: #1a3a8f;
+  --blue-hot: #2a55c9;
+  --wa: #25d366;
+
+  --f-display: "Bebas Neue", "Impact", "Arial Narrow", sans-serif;
+  --f-body: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --pad: clamp(1.25rem, 4vw, 4rem);
+  --max: 1440px;
+  --radius: clamp(14px, 1.6vw, 26px);
+  --nav-h: 76px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-inout: cubic-bezier(0.87, 0, 0.13, 1);
+
+  --fs-mega: clamp(4.5rem, 17vw, 19rem);
+  --fs-xl: clamp(3.4rem, 9.5vw, 10rem);
+  --fs-l: clamp(2.6rem, 6vw, 6.2rem);
+  --fs-m: clamp(1.9rem, 3.4vw, 3.4rem);
+  --fs-s: clamp(1.35rem, 2vw, 1.9rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  scrollbar-color: #2a2a2a var(--bg);
+}
+
+body {
+  margin: 0;
+  font-family: var(--f-body);
+  font-size: clamp(0.95rem, 0.25vw + 0.9rem, 1.075rem);
+  line-height: 1.6;
+  background: var(--bg);
+  color: var(--ink);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+picture,
+svg,
+iframe {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+::selection {
+  background: var(--red);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--red-hot);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: #2a2a2a;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--red);
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+html.is-locked,
+html.is-locked body {
+  overflow: hidden;
+}
+
+/* Grão de filme sobre todo o site */
+.grain {
+  position: fixed;
+  inset: -50%;
+  z-index: 9000;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* --------------------------------------------------------- Utilitários */
+
+.container {
+  width: 100%;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--pad);
+}
+
+.section {
+  position: relative;
+  padding-block: clamp(6rem, 13vw, 12rem);
+}
+
+.display {
+  font-family: var(--f-display);
+  font-weight: 400;
+  line-height: 0.86;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+}
+
+.outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px currentColor;
+}
+.outline--faint {
+  -webkit-text-stroke-color: rgba(245, 245, 245, 0.22);
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--f-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--red-hot);
+}
+.kicker::before {
+  content: "";
+  width: 1.6rem;
+  height: 1px;
+  background: currentColor;
+}
+.kicker--plain::before {
+  display: none;
+}
+
+.mono {
+  font-family: var(--f-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.lead {
+  font-size: clamp(1.02rem, 0.5vw + 0.9rem, 1.25rem);
+  line-height: 1.65;
+  color: var(--ink-2);
+  max-width: 46ch;
+}
+
+.red {
+  color: var(--red-hot);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 10000;
+  padding: 0.8rem 1.2rem;
+  background: var(--red);
+  color: #fff;
+  font-family: var(--f-mono);
+  font-size: 0.75rem;
+  transform: translateY(-200%);
+  transition: transform 0.3s var(--ease-out);
+}
+.skip-link:focus {
+  transform: none;
+}
+
+/* Máscara usada pelos reveals de imagem */
+.media {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-3);
+}
+.media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* SplitText: linhas mascaradas não cortam acentos */
+.split-mask {
+  padding-block: 0.2em 0.14em;
+  margin-block: -0.2em -0.14em;
+}
+
+/* --------------------------------------------------------- Botões */
+
+.btn {
+  --btn-bg: var(--ink);
+  --btn-fg: var(--bg);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 3.4rem;
+  padding: 0 1.8rem;
+  border-radius: 999px;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-family: var(--f-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  overflow: hidden;
+  isolation: isolate;
+  white-space: nowrap;
+  transition: color 0.5s var(--ease-out);
+}
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--btn-hover, var(--red));
+  border-radius: inherit;
+  transform: translateY(101%);
+  transition: transform 0.6s var(--ease-out);
+}
+.btn:hover::before,
+.btn:focus-visible::before {
+  transform: none;
+}
+.btn:hover,
+.btn:focus-visible {
+  color: var(--btn-fg-hover, #fff);
+}
+.btn svg {
+  width: 1.15em;
+  height: 1.15em;
+  flex-shrink: 0;
+  transition: transform 0.5s var(--ease-out);
+}
+.btn:hover svg.arrow {
+  transform: translateX(4px) rotate(-45deg);
+}
+
+.btn--red {
+  --btn-bg: var(--red);
+  --btn-fg: #fff;
+  --btn-hover: var(--ink);
+  --btn-fg-hover: var(--bg);
+}
+.btn--wa {
+  --btn-bg: var(--wa);
+  --btn-fg: #06200f;
+  --btn-hover: var(--ink);
+  --btn-fg-hover: var(--bg);
+}
+.btn--ghost {
+  --btn-bg: transparent;
+  --btn-fg: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+/* Área de atração dos botões magnéticos */
+.magnetic {
+  display: inline-block;
+  padding: 0.6rem;
+  margin: -0.6rem;
+}
+
+/* Links com sublinhado animado */
+.ulink {
+  position: relative;
+  display: inline-block;
+}
+.ulink::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.6s var(--ease-out);
+}
+.ulink:hover::after,
+.ulink:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Rolagem de texto em hover (micro interação) */
+.roll {
+  display: inline-block;
+  overflow: hidden;
+  height: 1.2em;
+  line-height: 1.2em;
+  vertical-align: middle;
+}
+.roll > span {
+  display: block;
+  transition: transform 0.55s var(--ease-out);
+}
+.roll > span::after {
+  content: attr(data-text);
+  display: block;
+}
+a:hover .roll > span,
+button:hover .roll > span,
+a:focus-visible .roll > span,
+button:focus-visible .roll > span {
+  transform: translateY(-100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,40 @@
+.manifesto {
+  position: relative;
+  background: var(--bg);
+}
+
+.manifesto__pin {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding-block: clamp(5rem, 10vw, 8rem);
+}
+
+.manifesto__inner {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3.5rem);
+}
+
+.manifesto__head {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+.manifesto__crest {
+  width: clamp(44px, 4vw, 64px);
+  height: auto;
+}
+
+.manifesto__text {
+  font-family: var(--f-display);
+  font-size: clamp(2.3rem, 5.2vw, 6rem);
+  line-height: 0.98;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+  max-width: 28ch;
+}
+.manifesto__text em {
+  font-style: normal;
+  color: var(--red-hot);
+}
