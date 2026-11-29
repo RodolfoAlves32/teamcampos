@@ -30,8 +30,8 @@ jobs:
       - name: Build
         run: npm run build
         env:
-          # site publicado em https://<usuario>.github.io/<repositorio>/
-          BASE_PATH: /${{ github.event.repository.name }}/
+          # site publicado no domínio próprio (public/CNAME), servido na raiz
+          BASE_PATH: /
 
       - uses: actions/upload-pages-artifact@v3
         with:
